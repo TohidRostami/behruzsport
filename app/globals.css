@@ -1,0 +1,239 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---- Behrooz Sport · STRATA monochrome system ----
+   Source of truth for the palette (light). Keep `theme.colors` in
+   content/site-config.json in sync with --brand-paper. */
+:root {
+  --radius: 0.25rem; /* DEFAULT 4px; cards/inputs/buttons use 2px (rounded-sm) */
+
+  /* Self-hosted through @fontsource (see app/layout.tsx) — no runtime
+     dependency on the Google Fonts CDN, which is unreliable for visitors
+     in Iran and blocked by the CSP anyway.
+     Alexandria → headlines/titles, Vazirmatn → body and UI text. */
+  --font-vazirmatn: "Vazirmatn Variable", Vazirmatn, Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --font-alexandria: "Alexandria Variable", Alexandria, "Vazirmatn Variable", Tahoma, ui-sans-serif, system-ui, sans-serif;
+
+  --brand-ink: #000000; /* primary: CTAs, active states, headlines */
+  --brand-ink-soft: #1c1b1b; /* on-surface, primary-container */
+  --brand-paper: #fdf8f8; /* page background (surface) */
+  --brand-white: #ffffff; /* surface-container-lowest: cards, inputs */
+  --brand-sand: #f7f3f2; /* surface-container-low */
+  --brand-sand-2: #f1edec; /* surface-container */
+  --brand-sand-3: #ebe7e6; /* surface-container-high: image wells */
+  --brand-sand-4: #e5e2e1; /* surface-container-highest */
+  --brand-line: #c4c7c7; /* outline-variant: hairlines + input borders */
+  --brand-hairline: #c4c7c7;
+  --brand-outline: #747878;
+  --brand-muted: #5f5e5e; /* secondary */
+  --brand-body: #444748; /* on-surface-variant */
+  --brand-sale: #ba1a1a; /* error: out of stock, validation, destructive */
+  --brand-sale-bg: #ffdad6;
+  --brand-success: #2e5b34;
+  --brand-success-bg: #e3eee2;
+
+  --background: var(--brand-paper);
+  --foreground: var(--brand-ink-soft);
+
+  --card: var(--brand-white);
+  --card-foreground: var(--brand-ink-soft);
+
+  --popover: var(--brand-white);
+  --popover-foreground: var(--brand-ink-soft);
+
+  --primary: var(--brand-ink);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--brand-sand-2);
+  --secondary-foreground: var(--brand-ink-soft);
+
+  --muted: var(--brand-sand);
+  --muted-foreground: var(--brand-body);
+
+  --accent: var(--brand-sand-3);
+  --accent-foreground: var(--brand-ink-soft);
+
+  /* Neutral accent used by the admin panel's links and status chips. */
+  --accent-2: #313030;
+  --accent-2-foreground: #ffffff;
+
+  --destructive: var(--brand-sale);
+  --destructive-foreground: #ffffff;
+
+  --success: var(--brand-success);
+  --success-foreground: #ffffff;
+
+  --border: var(--brand-line);
+  --input: var(--brand-line);
+  --ring: var(--brand-ink);
+
+  --chart-1: #000000;
+  --chart-2: #5f5e5e;
+  --chart-3: #747878;
+  --chart-4: #c4c7c7;
+  --chart-5: #e5e2e1;
+
+  --sidebar: #1c1b1b;
+  --sidebar-foreground: #f4f0ef;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #1c1b1b;
+  --sidebar-accent: #313030;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #313030;
+  --sidebar-ring: #c4c7c7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-2: var(--accent-2);
+  --color-accent-2-foreground: var(--accent-2-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--brand-ink);
+  --color-paper: var(--brand-paper);
+  --color-sand: var(--brand-sand);
+  --color-sand-2: var(--brand-sand-2);
+  --color-sand-3: var(--brand-sand-3);
+  --color-line: var(--brand-line);
+  --color-hairline: var(--brand-hairline);
+  --color-body: var(--brand-body);
+  --color-sale: var(--brand-sale);
+  --color-sale-bg: var(--brand-sale-bg);
+  --color-white-surface: var(--brand-white);
+  --color-sand-4: var(--brand-sand-4);
+  --color-outline: var(--brand-outline);
+  --color-ink-soft: var(--brand-ink-soft);
+  --color-success-bg: var(--brand-success-bg);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-vazirmatn);
+  --font-heading: var(--font-alexandria);
+  --font-display: var(--font-alexandria);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Near-sharp, architectural geometry: 2px cards/inputs/buttons, 4px
+     default, 8px and 12px only for the odd large surface. */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ::selection {
+    background: var(--brand-sand-4);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 2px;
+  }
+  /* Codes, order numbers and other LTR tokens inside RTL text. */
+  .font-nums {
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
+
+@layer components {
+  /* The page's content column — same width and gutters everywhere. */
+  .wrap {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10;
+  }
+}
+
+/* Horizontal scroll areas (category strip, size chips) without a visible bar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The one orchestrated moment on the storefront: the hero copy rises in
+   once on load. Everything else is motion in response to a click. */
+@keyframes bs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise > * {
+  animation: bs-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-rise > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.hero-rise > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.hero-rise > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.hero-rise > *:nth-child(5) {
+  animation-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
